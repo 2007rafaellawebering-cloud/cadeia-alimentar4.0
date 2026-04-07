@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Cadeia Alimentar</title>
+
+<style>
+body{
+font-family: Arial;
+text-align:center;
+background:#e8f5e9;
+}
+
+img{
+width:200px;
+height:200px;
+object-fit:cover;
+border-radius:15px;
+margin:10px;
+}
+
+button{
+padding:10px 20px;
+margin:10px;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+}
+
+.produtor{background:#66bb6a;color:white;}
+.consumidor{background:#42a5f5;color:white;}
+.decompositor{background:#8d6e63;color:white;}
+
+#nivelTrofico{
+font-weight:bold;
+color:#2e7d32;
+}
+
+#vitoria{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+color:white;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌿 Cadeia Alimentar</h1>
+
+<input id="nomeJogador" placeholder="Digite seu nome">
+
+<div>
+<img id="imagem" src="https://via.placeholder.com/200">
+<h2 id="serVivo"></h2>
+<div id="nivelTrofico"></div>
+</div>
+
+<button class="produtor" onclick="responder('Produtor')">Produtor</button>
+<button class="consumidor" onclick="responder('Consumidor')">Consumidor</button>
+<button class="decompositor" onclick="responder('Decompositor')">Decompositor</button>
+
+<div id="resultado"></div>
+<div id="pontuacao">Pontuação: 0</div>
+
+<div id="vitoria">
+<h1>🎉 Vitória! 🎉</h1>
+<h2 id="pontuacaoFinal"></h2>
+<button onclick="reiniciar()">Jogar novamente</button>
+</div>
+
+<!-- SONS -->
+<audio id="somAcerto" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8f0a9d3b0.mp3"></audio>
+<audio id="somErro" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4c1f8c33b5.mp3"></audio>
+<audio id="somVitoria" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3e0c4d9f6a.mp3"></audio>
+
+<script>
+
+const seres = [
+{nome:"Capim", tipo:"Produtor", nivel:"1º nível - Produtor", img:"https://picsum.photos/200?random=1"},
+{nome:"Coelho", tipo:"Consumidor", nivel:"2º nível - Consumidor Primário", img:"https://picsum.photos/200?random=2"},
+{nome:"Cobra", tipo:"Consumidor", nivel:"3º nível - Consumidor Secundário", img:"https://picsum.photos/200?random=3"},
+{nome:"Águia", tipo:"Consumidor", nivel:"4º nível - Consumidor Terciário", img:"https://picsum.photos/200?random=4"},
+{nome:"Cogumelo", tipo:"Decompositor", nivel:"Decompositor", img:"https://picsum.photos/200?random=5"},
+{nome:"Vaca", tipo:"Consumidor", nivel:"2º nível - Consumidor Primário", img:"https://picsum.photos/200?random=6"},
+{nome:"Árvore", tipo:"Produtor", nivel:"1º nível - Produtor", img:"https://picsum.photos/200?random=7"},
+{nome:"Minhoca", tipo:"Decompositor", nivel:"Decompositor", img:"https://picsum.photos/200?random=8"}
+];
+
+let atual;
+let pontos = 0;
+
+function novo(){
+atual = seres[Math.floor(Math.random()*seres.length)];
+
+document.getElementById("serVivo").textContent = atual.nome;
+
+const img = document.getElementById("imagem");
+img.src = atual.img;
+img.onerror = function(){
+this.src = "https://via.placeholder.com/200?text=Imagem";
+};
+
+document.getElementById("nivelTrofico").textContent = "";
+document.getElementById("resultado").textContent = "";
+}
+
+function responder(escolha){
+
+if(escolha === atual.tipo){
+document.getElementById("resultado").textContent = "✅ Acertou!";
+document.getElementById("somAcerto").play();
+pontos++;
+}else{
+document.getElementById("resultado").textContent = "❌ Errou!";
+document.getElementById("somErro").play();
+}
+
+document.getElementById("nivelTrofico").textContent = atual.nivel;
+
+document.getElementById("pontuacao").textContent =
+"Pontuação: " + pontos;
+
+if(pontos >= 10){
+document.getElementById("vitoria").style.display = "flex";
+document.getElementById("pontuacaoFinal").textContent =
+"Pontuação: " + pontos;
+document.getElementById("somVitoria").play();
+}
+
+setTimeout(novo, 1500);
+}
+
+function reiniciar(){
+pontos = 0;
+document.getElementById("vitoria").style.display = "none";
+document.getElementById("pontuacao").textContent = "Pontuação: 0";
+novo();
+}
+
+novo();
+
+</script>
+
+</body>
+</html>
